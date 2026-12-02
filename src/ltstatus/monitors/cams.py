@@ -62,6 +62,7 @@ def monitor():
             return "cam on"
         if any_audio_in_use():
             return "mic on"
-        return "cam off"
+        return ""
+        # return "cam off"
 
     yield fn
