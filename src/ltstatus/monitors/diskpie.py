@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import subprocess
 from contextlib import contextmanager
+
 from psutil import disk_usage
 
 from ltstatus.tools import Intervals
@@ -16,7 +17,7 @@ def monitor():
     def fn() -> str:
         nonlocal interval, pies, state
 
-        if interval():
+        if interval.redo():
             try:
                 # NOTE assumes there is only one pool
                 result = subprocess.run(

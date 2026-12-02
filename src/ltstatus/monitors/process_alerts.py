@@ -16,7 +16,7 @@ def monitor(flags: dict[str, re.Pattern]):
     def fn() -> str:
         nonlocal interval, raised
 
-        if interval():
+        if interval.redo():
             raised = set[str]()
 
             # TODO attrs=["name", "exe", "cmdline"] are useful process attributes here

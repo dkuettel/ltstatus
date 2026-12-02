@@ -24,7 +24,7 @@ def monitor(limits_gb: dict[Path, float]):
     def fn() -> str:
         nonlocal interval, low
 
-        if interval():
+        if interval.redo():
             low = {
                 folder
                 for folder, limit_gb in sorted(limits_gb.items())

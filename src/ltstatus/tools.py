@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import time
 from dataclasses import dataclass
-from typing import Callable
+from typing import Callable, Self
 
 
 def compact_ratio(v: float) -> str:
@@ -21,13 +21,13 @@ class Intervals:
     last: None | float
 
     @classmethod
-    def from_seconds(cls, seconds: float):
+    def from_seconds(cls, seconds: float) -> Self:
         return cls(seconds, None)
 
-    def __call__(self) -> bool:
-        """check and maybe reset"""
+    def redo(self) -> bool:
+        """check if it is time to redo (return True) and reset in that case"""
         now = time.perf_counter()
-        if (self.last is None) or (self.last + self.seconds >= now):
+        if (self.last is None) or (now >= self.last + self.seconds):
             self.last = now
             return True
         return False
@@ -40,7 +40,9 @@ def limited(seconds: float) -> Callable[[Callable[[], str]], Callable[[], str]]:
 
         def wrapped() -> str:
             nonlocal interval, last
-            if not interval() or last is None:
+            if interval.redo():
+                last = fn()
+            if last is None:
                 last = fn()
             return last
 
