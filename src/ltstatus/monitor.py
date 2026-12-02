@@ -1,4 +1,5 @@
 from ltstatus.monitors.bluetooth import monitor as bluetooth
+from ltstatus.monitors.cams import monitor as cams
 from ltstatus.monitors.cpu import monitor as cpu
 from ltstatus.monitors.datetime import monitor as datetime
 from ltstatus.monitors.diskpie import monitor as diskpie
@@ -12,6 +13,7 @@ from ltstatus.monitors.top import monitor as top
 
 __all__ = [
     "bluetooth",
+    "cams",
     "cpu",
     "datetime",
     "diskpie",

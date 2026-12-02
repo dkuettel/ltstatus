@@ -53,6 +53,7 @@ def app_all():
         m.bluetooth() as bluetooth,
         m.sound(event, sound_aliases) as sound,
         m.datetime() as datetime,
+        m.cams() as cams,
     ):
         while True:
             time.sleep(0.1)
@@ -69,6 +70,7 @@ def app_all():
                 bluetooth(),
                 sound(),
                 datetime(),
+                cams(),
             ]
             segments = [s for s in segments if s != ""]
             print(" | ".join(segments), flush=True)
@@ -125,10 +127,12 @@ def app_dwm(test: bool = False):
             m.cpu() as cpu,
             m.nvidia() as nvidia,
             m.diskpie() as diskpie,
+            m.cams() as cams,
         ):
             while True:
                 segments = [
                     spotify(),
+                    cams(),
                     alerts(),
                     f"󰬊 {cpu()}󰯾 {nvidia()}{diskpie()[:-1]}",
                     redshift(),

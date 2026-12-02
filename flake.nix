@@ -63,6 +63,9 @@
           pulseaudio # for pactl
           bluez # bluetoothctl
           xsetroot # xsetroot
+          lsof # used in cams.py
+          v4l-utils # used in cams.py
+          gnugrep # used in cams.py
         ];
 
         devPkgs = (
