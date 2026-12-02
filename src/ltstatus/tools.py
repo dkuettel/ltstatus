@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import time
 from dataclasses import dataclass
+from typing import Callable
 
 
 def compact_ratio(v: float) -> str:
@@ -30,3 +31,19 @@ class Intervals:
             self.last = now
             return True
         return False
+
+
+def limited(seconds: float) -> Callable[[Callable[[], str]], Callable[[], str]]:
+    def decorator(fn: Callable[[], str]) -> Callable[[], str]:
+        interval = Intervals.from_seconds(seconds)
+        last: str | None = None
+
+        def wrapped() -> str:
+            nonlocal interval, last
+            if not interval() or last is None:
+                last = fn()
+            return last
+
+        return wrapped
+
+    return decorator

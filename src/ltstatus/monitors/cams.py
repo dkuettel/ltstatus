@@ -2,6 +2,8 @@ import subprocess
 from contextlib import contextmanager
 from pathlib import Path
 
+from ltstatus.tools import Intervals, limited
+
 
 def run(*args: str | Path) -> subprocess.CompletedProcess[str]:
     return subprocess.run(args, text=True, capture_output=True)
@@ -54,6 +56,7 @@ def any_audio_in_use() -> bool:
 
 @contextmanager
 def monitor():
+    @limited(seconds=10)
     def fn() -> str:
         devs: list[Path] = get_cam_devices()
         if not devs:
