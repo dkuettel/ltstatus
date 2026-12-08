@@ -18,10 +18,9 @@ limits_gb = {
 
 sound_aliases = {
     "iFi (by AMR) HD USB Audio Pro": "ifi",
-    "apm2.zero": "apm",
     "Dummy Output": "none",
     "MacBook Pro J314 Speakers": "speakers",
-    "Nothing Headphone (1) Pro": "nhp",
+    "nhp.zero": "nhp",
     "ap5.zero": "ap",
 }
 
