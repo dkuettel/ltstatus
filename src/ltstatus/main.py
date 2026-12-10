@@ -21,6 +21,7 @@ sound_aliases = {
     "Dummy Output": "none",
     "MacBook Pro J314 Speakers": "speakers",
     "nhp.zero": "nhp",
+    "ne.zero": "ne",
     "ap5.zero": "ap",
 }
 
