@@ -20,7 +20,7 @@ sound_aliases = {
     "iFi (by AMR) HD USB Audio Pro": "ifi",
     "Dummy Output": "none",
     "MacBook Pro J314 Speakers": "speakers",
-    "nhp.zero": "nhp",
+    "nh.zero": "nh",
     "ne.zero": "ne",
     "ap5.zero": "ap",
 }
