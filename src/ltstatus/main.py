@@ -23,6 +23,7 @@ sound_aliases = {
     "nh.zero": "nh",
     "ne.zero": "ne",
     "ap5.zero": "ap",
+    "fiio.zero": "fiio",
 }
 
 app = typer.Typer(
